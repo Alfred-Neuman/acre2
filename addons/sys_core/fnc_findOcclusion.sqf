@@ -62,7 +62,7 @@ if (_useCache) exitWith {
     ((_distance/_cachedResultDis) max 0) max _cachedThickness;
 };
 
-private _totalThickness = 0; //0
+// private _totalThickness = 0; //0
 private _resultDis = -1;
 
 private _result = 1;
@@ -94,6 +94,7 @@ thicknessHits = [];
 debugIntersectPoints = [];
 checks = 0;*/
 private _directAttenuate = 1;
+_cachedData = [nil, 1, 0]; // Don't keep the previous result when nothing is in the way anymore
 if (_intersectObjects isNotEqualTo []) then { // do occlusion
 
 // End Jaynus Additions

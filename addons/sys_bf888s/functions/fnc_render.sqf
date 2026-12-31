@@ -4,7 +4,7 @@
  * Renders the radio when opened.
  *
  * Arguments:
- * 0: Display identifier <NUMBER>
+ * 0: Display <DISPLAY>
  *
  * Return Value:
  * True <BOOL>
@@ -29,9 +29,6 @@ private _currentVolume = GET_STATE("volume"); //from 0 to 1
 private _currentVolumeKnobState = round (_currentVolume * 5);
 
 {_x ctrlEnable false;} forEach [RADIO_CTRL(201),RADIO_CTRL(202)];
-
-private _currentViewFrame = 0;
-_currentViewFrame = 0;
 
 {
     (RADIO_CTRL(_x)) ctrlSetFade 0;

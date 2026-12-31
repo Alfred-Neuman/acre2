@@ -17,13 +17,13 @@
  */
 
 // Babel is not maintained on non-clients.
-if (!hasInterface) exitWith {};
+if (!hasInterface) exitWith {false};
 
 params [
     ["_languageKey", "", [""]],
     ["_languageName", "", [""]]
 ];
 
-if (_languageKey isEqualTo "" || {"_languageName" isEqualTo ""}) exitWith {false};
+if (_languageKey isEqualTo "" || {_languageName isEqualTo ""}) exitWith {false};
 
 [_languageKey, _languageName] call EFUNC(sys_core,addLanguageType);

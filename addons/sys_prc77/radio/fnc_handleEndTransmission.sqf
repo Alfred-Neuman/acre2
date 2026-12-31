@@ -7,7 +7,7 @@
  * Arguments:
  * 0: Radio ID <STRING>
  * 1: Event: "handleEndTransmission" <STRING> (Unused)
- * 2: Event data with transmitting ID <STRING>
+ * 2: Event data with transmitting ID <ARRAY>
  * 3: Radio data <HASH> (Unused)
  * 4: Remote <BOOL> (Unused)
  *
@@ -25,6 +25,7 @@ params ["_radioId", "", "_eventData", "", ""];
 private _txId = _eventData select 0;
 private _currentTransmissions = SCRATCH_GET(_radioId,"currentTransmissions");
 _currentTransmissions = _currentTransmissions - [_txId];
+SCRATCH_SET(_radioId,"currentTransmissions",_currentTransmissions);
 
 if (_currentTransmissions isEqualTo []) then {
     private _beeped = SCRATCH_GET(_radioId,"hasBeeped");
